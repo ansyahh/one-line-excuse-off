@@ -24,6 +24,10 @@ def entry_text() -> str:
         raise ValueError("excuse is empty")
     if len(text) > MAX_CHARS:
         raise ValueError(f"excuse is {len(text)} chars, over the 180 limit")
+    # The judge compares single lines: a stray newline would split the
+    # excuse in two and break the gate, so reject it loudly instead.
+    if "\n" in text or "\r" in text:
+        raise ValueError("excuse must be a single line")
     return text
 
 
